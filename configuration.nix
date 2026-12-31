@@ -145,7 +145,6 @@
     wl-clipboard
     ffmpeg
     pdfarranger
-    zenity
     librewolf
     brave-origin
     kitty
