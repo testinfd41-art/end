@@ -136,7 +136,6 @@
     brightnessctl
     papirus-icon-theme
     xwayland-satellite
-    ffmpegthumbnailer
     ddcutil
     playerctl
     imagemagick
