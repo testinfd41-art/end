@@ -1,6 +1,8 @@
 #!/bin/sh
 src="$NOCTALIA_SCREENSHOT_PATH"
-dest=$(zenity --file-selection --save --confirm-overwrite \
-  --title="Save screenshot" \
-  --filename="$HOME/Pictures/$(basename "$src")")
-[ -n "$dest" ] && mv "$src" "$dest"
+[ -f "$src" ] || exit 0
+
+dest=$(kdialog --title "Save screenshot" \
+  --getsavefilename "$HOME/Pictures/$(basename "$src")" "*.png")
+
+[ -n "$dest" ] && [ "$dest" != "$src" ] && mv "$src" "$dest"
