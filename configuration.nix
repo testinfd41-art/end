@@ -86,23 +86,36 @@
     rtkit.enable = true;
   };
 
+  qt.enable = true;
+
+  xdg.mime.defaultApplications = {
+    "inode/directory" = "org.kde.dolphin.desktop";
+  };
+
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
+      kdePackages.xdg-desktop-portal-kde
     ];
     config.niri = {
-      default = [
-        "gnome"
-        "gtk"
-      ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
+      default = [ "gnome" "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
     };
   };
 
-  environment.sessionVariables.QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+  environment.sessionVariables.QT_QPA_PLATFORMTHEME = "kde";
   environment.sessionVariables.GTK_USE_PORTAL = "1";
+
+  environment.etc."xdg/kdeglobals".text = ''
+    [General]
+    TerminalApplication=kitty
+    TerminalService=kitty.desktop
+  '';
 
   boot.extraModprobeConfig = ''
     options snd_hda_intel jackpoll_ms=0,1000
