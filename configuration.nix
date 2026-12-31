@@ -168,6 +168,8 @@
     kdePackages.kdialog
     kdePackages.plasma-integration
     kdePackages.breeze
+    kdePackages.ffmpegthumbs
+    kdePackages.kio-extras
   ];
 
   programs.localsend.enable = true;
