@@ -161,9 +161,14 @@
     foliate
     compsize
     noctalia
-    nautilus
     gpu-screen-recorder
-    papers
+    kdePackages.dolphin
+    kdePackages.qtsvg
+    kdePackages.kdegraphics-thumbnailers
+    kdePackages.ark
+    kdePackages.kdialog
+    kdePackages.plasma-integration
+    kdePackages.breeze
   ];
 
   programs.localsend.enable = true;
