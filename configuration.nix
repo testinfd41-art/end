@@ -19,7 +19,6 @@
   nixpkgs.config.allowUnfree = true;
   services.displayManager.ly.enable = true;
   programs.niri.enable = true;
-  services.gnome.sushi.enable = true;
 
   zramSwap = {
     enable = true;
